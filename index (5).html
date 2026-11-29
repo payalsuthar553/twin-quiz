@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twin Quiz ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root,[data-t=lav]{--bg:#f3eaff;--a:#b9a2f5;--b:#e4d8ff;--ink:#4a3a6b}
+[data-t=pink]{--bg:#ffeaf3;--a:#ff9ec6;--b:#ffd6e8;--ink:#7a3355}
+[data-t=sky]{--bg:#e6f3ff;--a:#8cc8f5;--b:#cfe7fb;--ink:#2f5578}
+[data-t=mint]{--bg:#e4fbef;--a:#7fdcb0;--b:#cdf3e0;--ink:#2d6a50}
+[data-t=peach]{--bg:#fff0e3;--a:#ffb48a;--b:#ffdcc4;--ink:#8a4b2a}
+[data-t=sun]{--bg:#fffbe0;--a:#f5d54a;--b:#fff0a0;--ink:#7a6410}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(var(--b) 2px,transparent 2.5px) 0 0/26px 26px,var(--bg);color:var(--ink);font:18px 'Patrick Hand','Fredoka',system-ui,sans-serif;transition:background .4s}
+h1,h2,h3,button,th{font-family:'Fredoka',system-ui,sans-serif}
+h1{font-size:clamp(34px,8vw,56px);margin:.2em 0}
+main{max-width:680px;margin:0 auto;padding:20px 14px 60px;position:relative;z-index:1}
+.card{background:#fffafe;border:3px solid var(--a);border-radius:32px;padding:24px;box-shadow:0 8px 0 var(--b),0 14px 30px #0001;text-align:center;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:scale(.95) translateY(10px)}}
+.sub{font-size:22px;color:var(--a);filter:brightness(.8)}
+button{border:0;border-radius:99px;padding:12px 24px;font-size:18px;cursor:pointer;margin:6px;transition:.2s}
+button:hover{transform:translateY(-3px) rotate(-1deg)}
+.b{background:var(--a);color:#fff;box-shadow:0 4px 0 #0002}.b2{background:var(--b);color:var(--ink)}
+button:disabled{opacity:.5}
+input{width:100%;font:inherit;color:var(--ink);border:2px solid var(--a);border-radius:18px;padding:10px 14px;margin:6px 0;background:#fff}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}.row input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.opt{border:2px solid var(--b);border-radius:22px;padding:12px;margin:8px 0;cursor:pointer;background:#fff;transition:.2s}
+.grid .opt{margin:0}.opt:hover{border-color:var(--a);transform:scale(1.03)}.opt.on{background:var(--b);border-color:var(--a);box-shadow:0 0 0 3px var(--a)}
+.sw{height:46px;border-radius:14px;background:var(--bg);border:2px solid var(--a);display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:6px}
+.sw i{width:14px;height:14px;border-radius:50%;background:var(--a)}.sw i:nth-child(2){background:var(--b)}
+.ans{display:flex;align-items:center;gap:8px}.ans input[type=radio]{width:24px;accent-color:var(--a)}
+.hearts span{font-size:22px;color:var(--b)}.hearts .f{color:var(--a)}
+.bar{height:14px;background:var(--b);border-radius:9px;overflow:hidden;margin-bottom:10px}.bar i{display:block;height:100%;background:var(--a);border-radius:9px;transition:width .4s}
+.note{font-size:15px;opacity:.75}.or{margin:16px 0 4px;opacity:.7}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}td,th{padding:8px 4px;border-bottom:2px dashed var(--b)}
+.clk{cursor:pointer}.clk:hover{background:var(--b)}td div{text-align:left;margin:6px 0}
+.pair{display:flex;justify-content:center;gap:8px}.ch{width:110px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stage{position:relative;display:flex;justify-content:center;height:150px;align-items:flex-end;margin:18px 0}.stage .ch{width:120px;animation:none}
+.hug .L{animation:hl 1s ease-in-out infinite alternate}.hug .R{animation:hr 1s ease-in-out infinite alternate}
+@keyframes hl{to{transform:translateX(34px) rotate(10deg)}}@keyframes hr{to{transform:translateX(-34px) rotate(-10deg)}}
+.jump .L{animation:jp .7s infinite}.jump .R{animation:jp .7s .35s infinite}@keyframes jp{40%{transform:translateY(-35px) rotate(-6deg)}}
+.conf .L,.conf .R{animation:wb 1s infinite}.conf .R{animation-delay:.5s}@keyframes wb{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.sad .L,.sad .R{animation:sd 2s ease-in-out infinite}@keyframes sd{50%{transform:translateY(6px) scaleY(.93)}}
+.fx{position:absolute;top:-14px;font-size:30px;animation:bob 1.5s infinite}
+.score{font:600 54px Fredoka;color:var(--a)}
+#d span,.cf{position:fixed;pointer-events:none;z-index:0}#d span{opacity:.55;animation:bob 4s ease-in-out infinite}
+.cf{top:-30px;z-index:9;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(400deg)}}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;z-index:20}
+
+html{-webkit-text-size-adjust:100%}body{min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button,.opt{touch-action:manipulation;min-height:44px}
+main{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+@media(min-width:900px){main{max-width:780px;padding-top:40px}body{font-size:20px}.card{padding:36px 40px}.ch{width:140px}.stage .ch{width:150px}.stage{height:180px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){body{font-size:17px}main{padding:12px 10px 60px}.card{padding:18px 14px;border-radius:26px}.ch{width:88px}.stage .ch{width:100px}.stage{height:130px}.score{font-size:42px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.row>button{flex:1 1 100%;margin:5px 0}.row input{min-width:100%}table{font-size:14px}h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head>
+<body data-t="lav"><div id="d"></div><main id="app"></main>
+<script>
+// ===== Supabase config (leave empty = demo mode, data stays in this browser) =====
+const SB_URL='https://ccvscakxukgmdomkobzy.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNjdnNjYWt4dWtnbWRvbWtvYnp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NDMxNzMsImV4cCI6MjExMTUxOTE3M30.-LFf4VP-bVgf_imHgy8WYJFmbvHapDxjkPEpLNlieTI';
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+const show=(h,t)=>{if(t)document.body.dataset.t=t;app.innerHTML=h;scrollTo(0,0)};
+const card=h=>`<section class="card">${h}</section>`;
+const go=h=>location.hash=h;
+function toast(m){let t=document.getElementById('toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
+const cp=u=>navigator.clipboard.writeText(u).then(()=>toast('Copied ♡'),()=>prompt('Copy this:',u));
+const shr=(u,n)=>navigator.share?navigator.share({title:'Twin Quiz',text:`How well do you know ${n}? ♡`,url:u}).catch(()=>{}):cp(u);
+
+// ===== API (Supabase RPC, or localStorage demo) =====
+const rnd=()=>Math.random().toString(36).slice(2,10);
+const LD=()=>JSON.parse(localStorage.getItem('twinquiz')||'{"q":{}}'),LW=d=>localStorage.setItem('twinquiz',JSON.stringify(d));
+function local(fn,a){const d=LD();
+ if(fn=='create_quiz'){const id=rnd(),tok=rnd()+rnd();d.q[id]={tok,name:a.p_name,theme:a.p_theme,char:a.p_char,questions:a.p_questions,answers:a.p_answers,results:[]};LW(d);return{id,token:tok}}
+ const q=d.q[a.p_id];if(!q)throw Error('Quiz not found');
+ if(fn=='get_quiz')return{id:a.p_id,name:q.name,theme:q.theme,char:q.char,questions:q.questions};
+ if(fn=='submit_quiz'){let s=0;a.p_picks.forEach((p,i)=>s+=p==q.answers[i]);q.results.unshift({friend:a.p_friend,score:s,picks:a.p_picks,created_at:new Date().toISOString()});LW(d);return{score:s,answers:q.answers}}
+ if(a.p_token!==q.tok)throw Error('Wrong management link');
+ if(fn=='dashboard')return{...q,tok:undefined};
+ if(fn=='reset_results'){q.results=[];LW(d);return 1}
+ if(fn=='delete_quiz'){delete d.q[a.p_id];LW(d);return 1}}
+async function rpc(fn,args){
+ if(!SB_URL)return local(fn,args);
+ const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,...(SB_KEY.startsWith('sb_')?{}:{Authorization:'Bearer '+SB_KEY}),'Content-Type':'application/json'},body:JSON.stringify(args)});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.message||'Something went wrong');return j}
+
+// ===== Characters =====
+const CH={bunny:['#fff','long',['🎀',86,40],'Bunny'],bear:['#e8b98a','round',['🎀',60,30],'Bear'],cat:['#ffd9a8','tri',['🌸',88,38],'Cat'],frog:['#a8e6a1','round',['🎩',60,28],'Frog'],hamster:['#ffe0b8','round',['❤️',60,30],'Hamster'],puppy:['#f2d2b0','drop',['🧣',60,112],'Puppy']};
+const CHK=Object.keys(CH);
+function chr(k,mood='happy'){const[c,e,[ac,ax,ay]]=CH[k]||CH.bunny,S='stroke="#4a3a6b" stroke-width="2.5"';
+ const ears={long:`<ellipse cx="40" cy="26" rx="9" ry="24" fill="${c}" ${S}/><ellipse cx="80" cy="26" rx="9" ry="24" fill="${c}" ${S}/>`,
+  round:`<circle cx="30" cy="34" r="13" fill="${c}" ${S}/><circle cx="90" cy="34" r="13" fill="${c}" ${S}/>`,
+  tri:`<path d="M24 46 30 12 54 32ZM96 46 90 12 66 32Z" fill="${c}" ${S}/>`,
+  drop:`<ellipse cx="25" cy="52" rx="10" ry="20" fill="#c99a6a" ${S} transform="rotate(15 25 52)"/><ellipse cx="95" cy="52" rx="10" ry="20" fill="#c99a6a" ${S} transform="rotate(-15 95 52)"/>`}[e];
+ const eyes={happy:`<circle cx="46" cy="64" r="4.5" fill="#4a3a6b"/><circle cx="74" cy="64" r="4.5" fill="#4a3a6b"/>`,
+  confused:`<circle cx="46" cy="64" r="3" fill="#4a3a6b"/><circle cx="74" cy="62" r="6" fill="#4a3a6b"/>`,
+  sad:`<path d="M40 66q6-6 12 0M68 66q6-6 12 0" stroke="#4a3a6b" stroke-width="3" fill="none"/><circle cx="46" cy="76" r="3" fill="#7ec8ff"/>`}[mood];
+ const mouth={happy:'M52 76q8 9 16 0',confused:'M52 82q4-4 8 0t8 0',sad:'M52 84q8-8 16 0'}[mood];
+ return `<svg class="ch" viewBox="0 0 120 120">${ears}<circle cx="60" cy="66" r="40" fill="${c}" ${S}/>${eyes}<circle cx="36" cy="76" r="6" fill="#ffb3c7" opacity=".7"/><circle cx="84" cy="76" r="6" fill="#ffb3c7" opacity=".7"/><path d="${mouth}" stroke="#4a3a6b" stroke-width="3" fill="none" stroke-linecap="round"/><text x="${ax}" y="${ay}" font-size="24" text-anchor="middle">${ac}</text></svg>`}
+function conf(){for(let i=0;i<45;i++){const s=document.createElement('span');s.className='cf';s.textContent='💗✨🎀🌸⭐'.match(/./gu)[i%5];s.style.cssText=`left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()}s`;document.body.append(s);setTimeout(()=>s.remove(),6000)}}
+document.getElementById('d').innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${Math.random()*95}vw;top:${Math.random()*92}vh;font-size:${18+Math.random()*18}px;animation-delay:${i*.4}s">${['✨','💗','☁️','🌸','⭐','🎀','🌷'][i%7]}</span>`).join('');
+
+// ===== Data =====
+const T=[['lav','Lavender Dream 💜'],['pink','Baby Pink 🎀'],['sky','Sky Blue ☁️'],['mint','Minty Fresh 🍃'],['peach','Peachy Glow 🍑'],['sun','Buttercup Yellow 🌼']];
+const DQ=[["What's my favourite food?",["Pizza 🍕","Sushi 🍣","Pasta 🍝","Ice cream 🍦"]],["What's my favourite colour?",["Pink","Blue","Lavender","Green"]],["Which season do I love the most?",["Spring 🌸","Summer ☀️","Autumn 🍂","Winter ❄️"]],["What's my dream travel destination?",["Japan 🗼","Paris 🥐","Maldives 🏝️","Switzerland 🏔️"]],["What's my favourite movie or series?",["Rom-com","Anime","Thriller","Comedy"]],["What instantly makes me happy?",["Good food","Music","Friends","Sleeping in"]],["Am I a morning person or a night owl?",["Morning bird 🐤","Night owl 🦉","Both","Neither!"]],["What's my dream job?",["Doctor","Artist","Entrepreneur","Traveller"]],["What's my biggest pet peeve?",["Loud chewing","Being late","Slow wifi","Spoilers"]],["What's my ideal way to spend a day?",["Cosy at home","Out with friends","Exploring","Shopping"]]];
+const newS=()=>({step:0,theme:'lav',ch:'bunny',name:'',qs:DQ.map(([q,o])=>[q,[...o]]),ans:Array(10).fill(0),qi:0});
+let S=newS(),Q,P,pi,fr,D,op=-1,asFriend=0;
+const MY=()=>{try{return JSON.parse(localStorage.getItem('tq_mine')||'{}')}catch{return{}}};
+const saveMine=(id,t)=>{const m=MY();m[id]=t;localStorage.setItem('tq_mine',JSON.stringify(m))};
+const delMine=id=>{const m=MY();delete m[id];localStorage.setItem('tq_mine',JSON.stringify(m))};
+const mineBtn=()=>{const k=Object.keys(MY()).pop();return k?`<br><button class="b2" onclick="go('#/m/${k}/${MY()[k]}')">View my quiz results 📊</button>`:''};
+function owner(id){show(`<section class="card"><div class="pair">${chr(Q.char)}</div><h1>Welcome back, ${esc(Q.name)}! ♡</h1><p class="sub">This is your quiz</p><div class="row"><button class="b" onclick="go('#/m/${id}/${MY()[id]}')">View results 📊</button><button class="b2" onclick="S=newS();go('#/create')">Create a new quiz</button></div><div class="row"><button class="b2" onclick="cp(location.href)">Copy quiz link</button><button class="b2" onclick="asFriend=1;quiz('${id}')">Play it as a friend</button></div></section>`,Q.theme)}
+const demo=()=>SB_URL?'':'<p class="note">✨ Demo mode: quizzes are saved only in this browser. Add your Supabase keys in index.html to go live.</p>';
+
+// ===== Router =====
+async function route(){asFriend=0;const p=location.hash.slice(2).split('/');
+ try{if(p[0]=='create')return create();if(p[0]=='q')return await quiz(p[1]);if(p[0]=='m')return await dash(p[1],p[2]);home()}
+ catch(e){show(card(`<h2>Oops 😢</h2><p>${esc(e.message)}</p><button class="b" onclick="go('#/')">Home ♡</button>`),'lav')}}
+addEventListener('hashchange',route);route();
+
+function home(){show(`<section class="card"><div class="pair">${chr('bunny')}${chr('bear')}</div><h1>Twin Quiz</h1><p class="sub">Are we really twins, or do you just pretend to know me?</p><p>Answer 10 questions about yourself, share your link, and see which friends know you best ♡</p><button class="b" onclick="S=newS();go('#/create')">Create Your Quiz ♡</button>${mineBtn()}<div class="or">or open a quiz link a friend sent you</div><div class="row"><input id="lk" placeholder="Paste a friend's quiz link"><button class="b2" onclick="openLink()">Take a Friend's Quiz</button></div>${demo()}</section>`,'lav')}
+function openLink(){const m=lk.value.match(/#\/q\/(\w+)/);m?go('#/q/'+m[1]):toast('Paste the full quiz link ♡')}
+
+// ===== Creation flow =====
+const st=n=>{S.step=n;create()};
+function qn(d){const q=S.qs[S.qi];if(d>0&&(!q[0].trim()||q[1].some(o=>!o.trim())))return toast('Fill the question and all 4 options ♡');
+ if(S.qi+d<0)return st(2);if(S.qi+d>9)return st(4);S.qi+=d;create()}
+function create(){const s=S.step,dots=`<div class="hearts">${[0,1,2,3,4].map(i=>`<span class="${i<=s?'f':''}">♥</span>`).join('')}</div>`;
+ const nav=(b,n)=>`<div class="row">${b!==null?`<button class="b2" onclick="st(${b})">← Back</button>`:''}<button class="b" onclick="${n}">Next ♡</button></div>`;let h='';
+ if(s==0)h=`<h2>Choose your theme</h2><div class="grid">${T.map(([k,n])=>`<div class="opt ${S.theme==k?'on':''}" onclick="S.theme='${k}';create()"><div class="sw" data-t="${k}"><i></i><i></i><i></i></div>${n}</div>`).join('')}</div>${nav(null,'st(1)')}`;
+ if(s==1)h=`<h2>Choose your character</h2><div class="grid">${CHK.map(k=>`<div class="opt ${S.ch==k?'on':''}" onclick="S.ch='${k}';create()">${chr(k)}<br>${CH[k][3]}</div>`).join('')}</div>${nav(0,'st(2)')}`;
+ if(s==2)h=`<h2>What should your friends call you?</h2><div class="pair">${chr(S.ch)}</div><input maxlength="40" value="${esc(S.name)}" placeholder="Your name or nickname" oninput="S.name=this.value">${nav(1,"S.name.trim()?(S.qi=0,st(3)):toast('Enter a name ♡')")}`;
+ if(s==3){const q=S.qs[S.qi];h=`<h2>Question ${S.qi+1} of 10</h2><div class="hearts">${S.qs.map((_,i)=>`<span class="${i<=S.qi?'f':''}">♥</span>`).join('')}</div><input value="${esc(q[0])}" oninput="S.qs[S.qi][0]=this.value">${q[1].map((o,i)=>`<label class="ans"><input type="radio" name="c" ${S.ans[S.qi]==i?'checked':''} onchange="S.ans[S.qi]=${i}"><input value="${esc(o)}" oninput="S.qs[S.qi][1][${i}]=this.value"></label>`).join('')}<p class="note">Edit anything · tap the circle next to the correct answer ♡</p><div class="row"><button class="b2" onclick="qn(-1)">← Back</button><button class="b" onclick="qn(1)">Next ♡</button></div>`}
+ if(s==4)h=`<h2>Preview</h2><div class="pair">${chr(S.ch)}</div><h3>${esc(S.name)} · ${T.find(t=>t[0]==S.theme)[1]}</h3><div style="text-align:left">${S.qs.map((q,i)=>`<p><b>${i+1}. ${esc(q[0])}</b><br><small>${q[1].map((o,k)=>k==S.ans[i]?`<u>✓ ${esc(o)}</u>`:esc(o)).join(' · ')}</small></p>`).join('')}</div><div class="row"><button class="b2" onclick="S.qi=0;st(3)">← Edit</button><button class="b" onclick="publish(this)">Create My Quiz ♡</button></div>`;
+ show(card(dots+h),S.theme)}
+async function publish(b){b.disabled=true;try{done(await rpc('create_quiz',{p_name:S.name.trim(),p_theme:S.theme,p_char:S.ch,p_questions:S.qs.map(([q,o])=>({q:q.trim(),o:o.map(x=>x.trim())})),p_answers:S.ans}))}catch(e){toast(e.message);b.disabled=false}}
+function done(r){saveMine(r.id,r.token);const base=location.href.split('#')[0],pub=`${base}#/q/${r.id}`,mgr=`${base}#/m/${r.id}/${r.token}`,n=encodeURIComponent(`How well do you know ${S.name}? Take my quiz ♡ ${pub}`);
+ show(card(`<h1>Yay! 🎉</h1><div class="pair">${chr(S.ch,'happy')}</div><p class="sub">Your quiz is live</p><input readonly value="${esc(pub)}" onclick="this.select()"><div class="row"><button class="b" onclick="cp('${esc(pub)}')">Copy link</button><button class="b" onclick="shr('${esc(pub)}','${esc(S.name)}')">Share</button><a href="https://wa.me/?text=${n}" target="_blank"><button class="b2">WhatsApp</button></a></div><div class="row"><button class="b2" onclick="go('#/m/${r.id}/${r.token}')">View responses 📊</button><button class="b2" onclick="cp('${esc(mgr)}')">Copy private dashboard link</button></div><p class="note">🔒 Save your private dashboard link! It is the only way to see results or delete your quiz. Never share it.</p>`),S.theme);conf()}
+
+// ===== Friend quiz =====
+async function quiz(id){show(card('<h2>Loading… ♡</h2>'));Q=await rpc('get_quiz',{p_id:id});Q.id=id;P=Array(10).fill(-1);pi=0;fr='';if(MY()[id]&&!asFriend)return owner(id);
+ show(`<section class="card"><div class="pair">${chr(Q.char)}</div><h1>Let's see how well you know ${esc(Q.name)}!</h1><input id="fn" maxlength="40" placeholder="Your name or nickname"><button class="b" onclick="begin()">Start ♡</button></section>`,Q.theme)}
+function begin(){fr=fn.value.trim();fr?qs():toast('Enter your name first ♡')}
+function qs(){const q=Q.questions[pi];show(`<section class="card"><div class="bar"><i style="width:${(pi+1)*10}%"></i></div><h2>Question ${pi+1} of 10</h2><h3>${esc(q.q)}</h3>${q.o.map((o,i)=>`<div class="opt ${P[pi]==i?'on':''}" onclick="P[pi]=${i};qs()">${esc(o)}</div>`).join('')}<div class="row">${pi?'<button class="b2" onclick="pi--;qs()">← Previous</button>':''}${pi<9?'<button class="b" onclick="nx()">Next ♡</button>':'<button class="b" onclick="sub(this)">Submit ♡</button>'}</div></section>`)}
+function nx(){P[pi]<0?toast('Pick an answer ♡'):(pi++,qs())}
+async function sub(b){if(P.includes(-1))return toast('Answer every question ♡');b.disabled=true;try{result((await rpc('submit_quiz',{p_id:Q.id,p_friend:fr,p_picks:P})).score)}catch(e){toast(e.message);b.disabled=false}}
+function result(s){const t=s>=9?['hug','BESTIE LEVEL — SOULMATE TWINS! 💞','Okay, you literally know me better than I know myself. Are we sharing one brain? ♡','happy','💗']:s>=7?['jump','PRETTY CLOSE — BESTIE MATERIAL! 💗',"That's some serious bestie knowledge! We're practically twins! 💗",'happy','✨']:s>=4?['conf','FRIENDSHIP IN PROGRESS! 🌱','Not bad, but I think we need a few more yap sessions! ♡','confused','❓']:['sad','WHO ARE YOU AGAIN? 😭','Bestie... we might need to restart our friendship tutorial. But I still love you! ♡','sad','💧'];
+ const o=CHK.filter(k=>k!=Q.char)[Math.floor(Math.random()*(CHK.length-1))];
+ show(card(`<p>${esc(fr)} × ${esc(Q.name)}</p><div class="score">${s}/10 · ${s*10}%</div><h2>${t[1]}</h2><div class="stage ${t[0]}"><div class="fx">${t[4]}</div><div class="L">${chr(Q.char,t[3])}</div><div class="R">${chr(o,t[3])}</div></div><p class="sub">${t[2]}</p><button class="b" onclick="S=newS();go('#/create')">Now Make Your Own Quiz! ♡</button>`),Q.theme);if(s>=7)conf()}
+
+// ===== Creator dashboard =====
+async function dash(id,tok){D=await rpc('dashboard',{p_id:id,p_token:tok});D.id=id;D.tok=tok;op=-1;saveMine(id,tok);dr()}
+function dr(){const R=D.results,link=location.href.split('#')[0]+'#/q/'+D.id;
+ show(card(`<div class="pair">${chr(D.char)}</div><h1>${esc(D.name)}'s Quiz</h1><p class="sub">${R.length} friend${R.length==1?'':'s'} played</p><div class="row"><button class="b" onclick="cp('${esc(link)}')">Copy quiz link</button><button class="b2" onclick="resetR()">Reset results</button><button class="b2" onclick="delQ()">Delete quiz</button></div>${R.length?`<table><tr><th>Friend</th><th>Score</th><th>%</th><th>When</th></tr>${R.map((r,i)=>`<tr class="clk" onclick="op=op==${i}?-1:${i};dr()"><td>${esc(r.friend)}</td><td>${r.score}/10</td><td>${r.score*10}%</td><td><small>${new Date(r.created_at).toLocaleString()}</small></td></tr>${op==i?`<tr><td colspan="4">${D.questions.map((q,k)=>{const ok=r.picks[k]==D.answers[k];return`<div>${ok?'✅':'❌'} ${esc(q.q)}<br><small>They said: ${esc(q.o[r.picks[k]])}${ok?'':' · Correct: '+esc(q.o[D.answers[k]])}</small></div>`}).join('')}</td></tr>`:''}`).join('')}</table>`:'<p>No answers yet. Share your link! ♡</p>'}`),D.theme)}
+async function resetR(){if(confirm('Delete all friend results?')){await rpc('reset_results',{p_id:D.id,p_token:D.tok});dash(D.id,D.tok)}}
+async function delQ(){if(confirm('Delete this quiz and all results forever?')){await rpc('delete_quiz',{p_id:D.id,p_token:D.tok});delMine(D.id);go('#/')}}
+</script></body></html>
